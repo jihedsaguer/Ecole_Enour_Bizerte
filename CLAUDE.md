@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Bilingual French/Arabic (with RTL) showcase website for **Ecole Privée Enour**, a private primary school (grades 1–6) in Bizerte, Tunisia. Parents are the primary audience.
 
-**Current state:** the routing, prerendering and two-language foundation is in place, validated as a technical experiment. The shared layout (header, mobile menu, footer; `src/layouts/main-layout.tsx`) is implemented (2026-12-01). The Home page is implemented (2026-12-03) with user-approved draft text and temporary stock photos, and `/` redirects to the browser's language (2026-12-03); the other pages are still test pages. Not approved for production.
+**Current state:** the routing, prerendering and two-language foundation is in place, validated as a technical experiment. The shared layout (header, mobile menu, footer; `src/layouts/main-layout.tsx`) is implemented (2026-12-01). The Home page is implemented (2026-12-03) with user-approved draft text and temporary stock photos, `/` redirects to the browser's language (2026-12-03), a pre-registration page with a `mailto:` form (no backend) is implemented (2026-12-03), the School life and Football academy pages with provisional stock photos are implemented (2026-12-04), and "Qui sommes-nous" (`/school`) is implemented (2026-12-05); Learning and Menu pages are still to come, and contact and not-found are still test pages. Not approved for production.
 
 ## Documentation (detailed source of truth)
 

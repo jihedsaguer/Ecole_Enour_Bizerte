@@ -10,7 +10,7 @@ type HomeTeaser = {
 }
 
 export const quickLinks = [
-  { id: 'admission', pageId: 'admissions' },
+  { id: 'preRegistration', pageId: 'pre-registration' },
   { id: 'menu', pageId: 'menu' },
   { id: 'contact', pageId: 'contact' },
 ] as const satisfies readonly HomeTeaser[]

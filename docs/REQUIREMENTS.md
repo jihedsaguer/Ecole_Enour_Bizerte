@@ -1,21 +1,21 @@
 # Requirements
 
-Status terms are defined in [PROJECT-BRIEF.md](PROJECT-BRIEF.md#how-status-is-marked-all-docs). The Home page is implemented with draft content and temporary stock photos (2026-12-03); it is not approved for production. A validated technical experiment has demonstrated parts of the language, routing and SEO requirements with test pages ([results](ARCHITECTURE.md#poc-verification)).
+Status terms are defined in [PROJECT-BRIEF.md](PROJECT-BRIEF.md#how-status-is-marked-all-docs). The Home page is implemented with draft content and temporary stock photos, and a pre-registration page with a `mailto:` form (2026-12-03); School life and Football academy pages followed (2026-12-04), then "Qui sommes-nous" (2026-12-05). None is approved for production. A validated technical experiment has demonstrated parts of the language, routing and SEO requirements with test pages ([results](ARCHITECTURE.md#poc-verification)).
 
 ## Functional requirements
 
 | ID | The website must… | Status |
 |---|---|---|
-| FR-01 | Present the school as a private primary school (grades 1–6) in Bizerte. | Confirmed |
-| FR-02 | Present the teaching offer: Arabic, French, English, mathematics and other Tunisian primary curriculum subjects. | Confirmed |
-| FR-03 | Showcase educational values and student well-being. | Confirmed need; wording and substance Open (Q-07) |
-| FR-04 | Showcase school life, sports and extracurricular activities. | Confirmed need; activity list beyond sports Open (Q-08) |
-| FR-05 | Present the football academy: coaches, training, equipment, competitions. | Confirmed need; details Open (Q-09) |
-| FR-06 | Present school events, including end-of-year celebrations and special events. | Confirmed need; dates and archive Open (Q-10) |
+| FR-01 | Present the school as a private primary school (grades 1–6) in Bizerte. | Confirmed. On Home and, since 2026-12-05, the "Qui sommes-nous" page (`/school`); history and director's message Open (Q-49) |
+| FR-02 | Present the teaching offer: Arabic, French, English, mathematics and other Tunisian primary curriculum subjects. | Confirmed. Stated on Home and "Qui sommes-nous" (2026-12-05); a Learning page is still to come |
+| FR-03 | Showcase educational values and student well-being. | Confirmed need; wording and substance Open (Q-07). "Qui sommes-nous" shows a pending notice in their place (2026-12-05) |
+| FR-04 | Showcase school life, sports and extracurricular activities. | Confirmed need; activity list beyond sports Open (Q-08). Since 2026-12-04 a School life page presents sports (team sports with the football academy; individual sports, user-supplied and unverified, Q-47, Q-48) and events, with pending notices |
+| FR-05 | Present the football academy: coaches, training, equipment, competitions. | Confirmed need; details Open (Q-09). Since 2026-12-04 a Football academy page states the four confirmed facts with provisional photos and a pending notice |
+| FR-06 | Present school events, including end-of-year celebrations and special events. | Confirmed need; dates and archive Open (Q-10). Presented on the School life page since 2026-12-04, without dates |
 | FR-07 | Publish the weekly meal menu, with its dates, and let the developer replace it regularly. | Confirmed need and method; format and procedure Open (Q-11, Q-28) |
-| FR-08 | Show authentic school photographs supplied by the client. | Confirmed, use authorised; files not yet in the repository (Q-05). Temporary labelled stock photos on Home until then (2026-12-03, Q-33) |
+| FR-08 | Show authentic school photographs supplied by the client. | Confirmed, use authorised; files not yet in the repository (Q-05). Temporary labelled stock photos on Home (2026-12-03) and on School life and Football academy (2026-12-04) until then (Q-33) |
 | FR-09 | Give contact information and a way to reach the school. | Confirmed need; values chosen by the user and shown in the footer (2026-12-01), not verified by the school (Q-02) |
-| FR-10 | Let prospective parents find out how to enrol. | Provisional (follows from "attract new students"); process Open (Q-12) |
+| FR-10 | Let prospective parents find out how to enrol. | Provisional (follows from "attract new students"); process Open (Q-12, Q-46). Since 2026-12-03 a pre-registration page prepares an email to the school (draft, Q-39, Q-44); it states no admission conditions |
 | FR-11 | Offer the interface and content in French and Arabic, with a persistent language switcher. | Confirmed |
 
 ## Language and RTL requirements
@@ -100,6 +100,7 @@ Acceptance checks are in [QUALITY-CHECKLIST.md](QUALITY-CHECKLIST.md).
 - Content in static, typed data files and translation resources in the repository, maintained by the developer (**Confirmed**).
 - The SEO requirements above (**Confirmed**).
 - Contact through phone, email and address links.
+- A pre-registration form that prepares an email in the visitor's mail application; no data is stored or sent by the site (2026-12-03, Q-13, Q-39, Q-40, Q-43).
 
 ### Out of scope
 
@@ -110,7 +111,7 @@ Acceptance checks are in [QUALITY-CHECKLIST.md](QUALITY-CHECKLIST.md).
 | Director editing content directly | Confirmed out |
 | User accounts, parent or student portal | Provisional out |
 | Online enrolment or payments | Provisional out |
-| Contact or enrolment form (needs a server or third-party service) | Provisional out (Q-13) |
+| Contact or enrolment form that sends data through a server or third-party service | Provisional out (Q-13, Q-45). In scope since 2026-12-03: the pre-registration form that only opens the visitor's mail application (`mailto:`), with nothing stored or sent by the site (Q-39) |
 | News/blog, newsletter, comments, chat | Provisional out |
 | English interface | Confirmed out |
 

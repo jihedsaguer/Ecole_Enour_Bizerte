@@ -36,6 +36,8 @@ Targets are Provisional. No automated test framework is installed (the POC check
 - [ ] Checked at about 320, 768 and 1280 px wide.
 - [ ] No horizontal scrolling, clipping or overlap.
 - [ ] Usable by touch.
+- [ ] Footer height within budget (2026-12-03): at most 600 px at 320–390 px wide, 570 px at 430 px and 300 px at 1440 px, at normal text size. French at 320 px measures exactly 600 px (2026-12-04, five links): re-measure after any navigation or footer change. With six links (2026-12-05) it is still 600 px; a seventh link needs a new layout or budget decision.
+- [ ] After any navigation change (new page, renamed label): re-measure the header at 1024 px and above in both languages (one row, no overlap with the brand), the footer at 320–430, 768 and 1440 px, and the mobile menu at 320×568 and in landscape.
 
 ## French / Arabic (UI changes)
 
@@ -82,6 +84,31 @@ Targets are Provisional. No automated test framework is installed (the POC check
 - [ ] Images have appropriate alt text; icon-only controls have names.
 - [ ] Usable at 200% zoom; reduced motion respected.
 - [ ] Spot check with a screen reader on key pages before release.
+
+## Images and pending information (UI changes)
+
+- [ ] Each photo has width, height, `srcset` and `sizes` matching its layout; only the page's main above-the-fold image is eager with high fetch priority, all others lazy with asynchronous decoding.
+- [ ] Image files are unmodified renditions within the budget ([DESIGN-GUIDELINES.md](DESIGN-GUIDELINES.md#imagery)), named after their real width, with no GPS data; licence record complete in `src/data/mock/`.
+- [ ] Provisional photos show the visible "provisional illustration" caption, alt texts say so and make no claim about the school; photos are not mirrored in RTL.
+- [ ] No text over photos.
+- [ ] Missing information appears as a pending notice with its visible label, never as invented content; each notice names an open question in the docs.
+- [ ] Unverified statements (for example boxing, Q-47) appear only where approved, and not in titles, descriptions or alt texts.
+- [ ] Note: on phones the first load of the football page fetches all four images, because the native lazy-loading distance covers the bands. Do not expect "hero only" there.
+
+## Forms (UI changes that touch a form)
+
+Patterns: [DESIGN-GUIDELINES.md](DESIGN-GUIDELINES.md#forms-provisional); pre-registration design: [ARCHITECTURE.md](ARCHITECTURE.md#pre-registration-form-mailto).
+
+- [ ] Every control has a visible label; required and optional are stated in text in both languages, with the note at the top.
+- [ ] Submitting with errors shows the summary, moves focus to it, and each summary link moves to its field.
+- [ ] Each field error is text plus icon (with the hidden "Erreur :" prefix), linked by `aria-describedby`, with `aria-invalid` on the control; nothing relies on colour alone or on the `destructive` token.
+- [ ] Controls are at least 44 px high, keyboard operable and show the navy focus outline.
+- [ ] The submit button is disabled in the prerendered HTML and enabled after hydration.
+- [ ] Pre-registration: the `mailto:` email is in French on both language pages, goes to the address in `src/data/contact.ts`, and the worst-case URL (every field at its limit) stays at about 2,950 characters or below.
+- [ ] Phone numbers typed with Arabic-Indic or Eastern Arabic-Indic digits are accepted and appear as ASCII digits in the email.
+- [ ] No storage use and no network request on submit; the status message never says the request was sent.
+- [ ] No overflow at 320 px wide with a 200 % text size, in both languages.
+- [ ] Before release: tested with a real mail client and a screen reader, and the recipient, fields, wording and privacy notice approved (Q-39, Q-40, Q-42, Q-43, Q-44).
 
 ## Testing
 

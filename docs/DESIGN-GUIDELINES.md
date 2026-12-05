@@ -119,6 +119,7 @@ Notes (computed; visual appearance not checked):
 ## Principles (Provisional)
 
 - **Parents first:** practical information (menu, contact, admissions) is reachable in one or two taps.
+- **Honest gaps:** missing school information is shown as a pending notice, never filled with invented content (see [Inner pages](#inner-pages-provisional)).
 - **Trustworthy and warm:** professional, child-friendly without being childish.
 - **Real over decorative:** authentic photos and plain wording.
 - **Mobile first.**
@@ -153,9 +154,13 @@ Only the look was borrowed. **Not copied** (another institution's identity): its
   - Utility strip (`secondary`, at least 44 px): email and phone links with icons at the inline start (icon-only below `sm`, the value kept for screen readers), language switcher at the inline end. Kept on phones so the switcher is always visible and works without JavaScript.
   - Main bar (`header`): text brand (temporary until a clean logo, Q-17), inline navigation from `lg` (1024 px; revisit as pages are added), menu button below `lg`.
   - Measured: 108 px up to 1023 px wide, 124 px from 1024 px, one row in both languages at normal text size.
+  - Six links (2026-12-05): still one row at 1024, 1180, 1280, 1440 and 1920 px in French and Arabic, each label on one line, with the 32 px gap unchanged. Navigation width 744 px in French and 641 px in Arabic; space between navigation and brand 77 px (French) and 125 px (Arabic) at 1024 px, the tightest case. A seventh link or longer labels need re-measuring at 1024 px.
 - **Current page and language:** never colour alone. Header navigation: a 2 px white bar. Switcher: the bar plus bold text. Menu and footer: white and underlined.
 - **Mobile menu:** a dark side sheet (`footer`) from the inline end with only a translated close button visible (the title is visually hidden but names the dialog). Items are bold 14 px rows with dividers; uppercase and letter-spacing in French only, never in Arabic. Grey items, current item white and underlined. It closes on Escape, the overlay, the close button, any link (including the current page), Back/Forward, a language change, a back-forward cache restore and widening to `lg`. Without JavaScript it does not open; the strip's switcher and the footer navigation remain.
-- **Footer:** `footer` surface with three columns from `md` (stacked below): brand (plain text, not a link) and address; "Navigation"; "Contact" (mobile and email). Column headings are white with a decorative 2 px `primary` rule. Grey links, white on hover and for the current page. A `footer-bar` bottom bar holds the copyright line. The website is not shown (`contact.website` stays in the data; domain is Q-20). No legal link (Q-06), tagline or social icons. Measured: 252 px at 1440 × 900; stacked 523–547 px at 360–430 px and 555 px at 320 px (cap 560: little margin left).
+- **Footer:** `footer` surface with three columns from `md` (stacked below): brand (plain text, not a link) and address; "Navigation"; "Contact" (mobile and email). Column headings are white with a decorative 2 px `primary` rule. Grey links, white on hover and for the current page. A `footer-bar` bottom bar holds the copyright line. The website is not shown (`contact.website` stays in the data; domain is Q-20). No legal link (Q-06), tagline or social icons. Measured (2026-12-01/02, two navigation links): 252 px at 1440 × 900; stacked 523–547 px at 360–430 px and 555 px at 320 px. Height budget relaxed on 2026-12-03 because of the third navigation link (Pré-inscription): at most 600 px at 320–390 px wide, 570 px at 430 px and 300 px at 1440 px.
+  - **Two-column navigation (2026-12-04, five links):** the navigation list is a two-column grid at every width; long labels wrap inside their column on two snug lines that keep the 44 px row ("Académie de football" in French at 320 px) and break anywhere with enlarged text. One column from `sm` would measure 655–687 px at 320–430 px.
+  - **Measured 2026-12-04** (headless Edge, normal text size): French 600 px at 320 (**exactly at the budget, zero margin**), 591 at 360 and 390, 567 at 430, 297 at 768–1920; Arabic 599 at 320 and 360, 591 at 390, 567 at 430, 296–298 at 768–1920. At a 200 % text size the footer is about 1,625 px tall at 320 px, with nothing clipped or overflowing. 
+  - **Six links (2026-12-05):** still three rows, so the narrow widths are unchanged: French 600 px at 320 (zero margin), 591 at 360 and 390, 567 at 430; Arabic 599 at 320 and 360, 591 at 390, 567 at 430. From `md` the navigation column is narrow: at 768 px the French footer is 321 px ("Qui sommes-nous", "Académie de football" and "Pré-inscription" wrap) and the Arabic one 298 px; French 298 px at 1024 and 297 px at 1280–1920, Arabic 296 px from 1024. QA reported at most 299 px at 800–1440 px. The 768 px result is accepted because the budgets cover 320–390, 430 and 1440 px. A seventh link needs a new layout or budget decision.
 - **Copyright:** "© 2026", the school name and "all rights reserved", translated (`footer.copyright`). The year is a constant in `src/data/site-info.ts`, updated by hand; never read the clock (hydration). The Arabic visual order was verified without `<bdi>`.
 - **Skip link:** first focusable element, visible on focus at the inline start, with a white outline over the dark header.
 - **Fonts:** system fonts kept. A reference-like font (Poppins with an Arabic companion) is deferred to its own approved task (Q-25).
@@ -172,10 +177,11 @@ Known limits and open items (accepted for now):
 Implemented 2026-12-03 inside the shared layout, following the structure of the reference site (user request; its content not copied). Code: `src/pages/home.tsx` composes `src/sections/home-*.tsx`; data in `src/data/home.ts`, `src/data/home-slider.ts` and `src/data/mock/home-slides.ts`. Sections:
 
 1. **Hero:** photo slider with the `h1`, subtitle and a "provisional images" chip on a solid navy panel, never on the photo. Phones: photo 4:3 (16:9 from 640 px), panel under it. From `lg`: photo about 16:7 (at most 70 dvh), panel over its inline start.
-2. **Quick links:** three tiles (`primary`, `primary-strong`, `primary-deep`): Admission, Meal menu, Contact. One row from 640 px; they overlap the hero by 2.5 rem from `lg` only. A tile links to its page once that page is registered in `src/site.ts`; until then it is plain text labelled "Bientôt" / "قريباً", not focusable (Q-37).
+2. **Quick links:** three tiles (`primary`, `primary-strong`, `primary-deep`): Pré-inscription (renamed from Admission on 2026-12-03, now a link), Meal menu, Contact. One row from 640 px; they overlap the hero by 2.5 rem from `lg` only. A tile links to its page once that page is registered in `src/site.ts`; until then it is plain text labelled "Bientôt" / "قريباً", not focusable (Q-37).
 3. **Overview:** the school, learning, school life; three columns from `lg`, each "read more" link or "soon" label on the same rule.
 4. **Highlights** (`muted` band): football academy; weekly menu with its empty state (no menu is published).
-5. **Contact and admissions call to action:** Contact button, phone and email links (isolated LTR).
+5. **Pre-registration** (added 2026-12-03, `src/sections/home-enrolment.tsx`): heading, short text and a 44 px button linking to the pre-registration page (arrow mirrored in RTL), beside an image from `md` (stacked below). The image reuses the provisional slider photo Pexels 5905466 and its licence record (no new image): 4:3 below `md`, 4:5 from `md`, lazy-loaded, with the same "provisional illustration" caption rule (Q-33).
+6. **Contact call to action:** heading "Contact" (no longer mentions admissions, 2026-12-03), Contact button, phone and email links (isolated LTR).
 
 Section headings use the shared `SectionHeading` (`h2`, navy, bold, 2 px `primary` rule). Texts are drafts from confirmed facts, approved by the user but not by the school (Q-32).
 
@@ -185,6 +191,40 @@ Section headings use the shared `SectionHeading` (`h2`, navy, bold, 2 px `primar
 - Controls: previous, next, one dot per photo (`aria-current`), pause/play, all 44 × 44 px with a white focus outline; chevrons mirror in RTL, photos and media icons do not. Carousel and slide role descriptions, slide labels and control names are translated.
 - Without JavaScript the first photo shows and the controls are invisible and disabled (their space is reserved, so hydration shifts nothing).
 - Only three photos are rendered at a time (current, fading out, next), so lazy loading fetches one photo ahead. The first photo has a high fetch priority, `srcset` and fixed dimensions.
+
+## Inner pages (Provisional)
+
+Established by School life and Football academy (2026-12-04). Shared pieces: `PageHeader` (`h1` and intro, as on the pre-registration page), `PendingNotice`, `ProvisionalPhoto` (in `src/components/shared/`) and `PageLinks` (`src/sections/page-links.tsx`). Texts are drafts (Q-44).
+
+- **Page header:** `h1` 24 px on phones, 30 px from `sm`, wrapping long words; intro in a readable line length.
+- **Pending notice:** shown where the school has not supplied information yet: `muted` surface, an hourglass icon and a visible bold label "En attente de l’école" / "في انتظار معلومات المدرسة" above one sentence naming what is missing. The label, not colour, carries the meaning. At most one per topic; never a placeholder value.
+- **Provisional photo:** a `figure` with the visible caption "Photo d’illustration provisoire" / "صورة توضيحية مؤقتة", translated alt text from the caller, `srcset`, `sizes`, width and height, lazy loading and asynchronous decoding; natural ratio unless the caller crops it; never mirrored.
+- **Closing links:** a "Contact et pré-inscription" heading, one sentence and two 44 px buttons (Contact in `primary`, Pre-registration in `secondary` navy) with arrows mirrored in RTL.
+- **Anchors:** in-page targets (`#sports`, `#individual-sports`) have a small scroll margin; the header is not sticky.
+- **Grids:** single-column grids use `grid-cols-1` (`minmax(0, 1fr)`) so a column cannot grow past the page with enlarged text.
+
+### Football academy page
+
+- **Hero:** full-bleed photo, 4:3 below 640 px, 16:9 from 640 px, about 21:9 from `lg` and at most 70 dvh tall, `object-cover` (position 50% 45%). The only eager, high-priority image of the page (`srcset` 640/1280/1920, `sizes="100vw"`). The `h1`, intro and a "provisional photo" chip sit on a solid navy (`secondary`) panel directly under the photo. No text over any photo.
+- **Bands:** three text and photo bands (coaches and training, equipment, competitions), each with an `h2` and only the confirmed sentences. Stacked on phones, two columns from `md`; the text column moves to the end on the second band with `md:order-last`, so the photo side alternates and follows the reading direction (text left, right, left in French; right, left, right in Arabic).
+- **D4:** competition and team spirit come across through the photos only; no text claims about results, solidarity or team spirit.
+- Then the pending notice (Q-09), a link to School life sports (`#sports`) and the closing links.
+
+### School life page
+
+Single column (at most `max-w-3xl`): "Activités sportives" (`#sports`) with an `h3` "Sports collectifs" (football academy sentence and link) and an `h3` "Sports individuels" (`#individual-sports`: one sentence, one provisional photo, one pending notice); "Fêtes et événements" with its pending notice; closing links. The earlier side photo (5905466) was removed because it did not fit a sports section.
+
+## Forms (Provisional)
+
+Established by the pre-registration form (2026-12-03, `src/sections/pre-registration-form.tsx`). Wording is a user-approved draft, not school-approved (Q-44).
+
+- **Native controls** (`input`, `select`, `textarea`, checkbox), not new shadcn primitives: at least 44 px high, 16 px text (avoids zoom on phones), a 1 px `input` border, navy focus outline with offset. Phone and email fields keep `text-start` and accept Latin input in RTL.
+- **Labels:** visible above every control. Required and optional are marked in text, "(obligatoire)" / "(facultatif)" and their Arabic drafts, never with an asterisk alone, plus a note at the top of the form. Hints are linked with `aria-describedby`.
+- **Validation:** on submit only (`noValidate`, no browser bubbles). An error summary appears above the form and receives focus: a heading with an icon and a list of links that move to each invalid field.
+- **Field errors:** text plus a `CircleAlert` icon, with a visually hidden "Erreur :" prefix, under the control; the control gets `aria-invalid` and a 2 px `primary` border. Errors use `primary` red, not the unapproved `destructive` token, and never rely on colour alone.
+- **Before hydration** the submit button is disabled (the form cannot work without JavaScript); the direct-contact section below the form remains usable.
+- **Status:** a polite live region states that the mail application was opened and the email must be sent from it. It never claims the request was sent or received.
+- **Long text:** headings wrap (`wrap-break-word`) so nothing overflows at 320 px with a 200 % text size.
 
 ## French / Arabic and RTL
 
@@ -229,7 +269,9 @@ Section headings use the shared `SectionHeading` (`h2`, navy, bold, 2 px `primar
 - Never generate or invent photographs of Enour students, teachers or facilities, and do not present stock images as the school.
 - Do not change or remove existing assets without authorisation. Make optimised copies and keep the originals.
 - No school photo files are in the repository yet (checked 2026-11-29, Q-05).
-- **Temporary stock exception (user decision 2026-12-03):** the Home slider uses five Pexels photos (Pexels License, attribution not required) in `src/assets/mock/home/`, with author, source, licence and retrieval date recorded in `src/data/mock/home-slides.ts`. They are labelled on the page as provisional illustrations that do not show the school or its pupils, their alt texts say "illustration photo", and they must be replaced by the school's approved photos (Q-33).
+- **Temporary stock exception (user decision 2026-12-03):** the Home slider uses five Pexels photos (Pexels License, attribution not required) in `src/assets/mock/home/`, with author, source, licence and retrieval date recorded in `src/data/mock/home-slides.ts`. They are labelled on the page as provisional illustrations that do not show the school or its pupils, their alt texts say "illustration photo", and they must be replaced by the school's approved photos (Q-33). One of them (5905466) is reused by the Home pre-registration section.
+- **Exception extended (user decision 2026-12-04):** five more Pexels photos in `src/assets/mock/sport/`, records in `src/data/mock/sport-photos.ts`: the Football academy hero (38116595) and bands (8941563, 2128220, 35579075), and a silhouette in a sports hall (8736743) for individual sports on School life. Same labelling; alt texts start "Photo d’illustration provisoire" and make no claim about the school. The individual-sports alt text and caption do not mention boxing. Authors are the handles from the CDN file names, unverified (Q-33).
+- **Image weight budgets:** hero photos at most 70 / 180 / 320 KB at 640 / 1280 / 1920 px wide; other photos at most 60 / 150 KB at 640 / 1280 px. When a CDN rendition exceeds the budget, use a smaller unmodified width and name the file after its real width: the football band photos ship at 640/1024, 560/1024 and 480/800 px (earlier, the slider's 8927012 at 1120 px).
 - Published copies are compressed and appropriately sized, with width and height set to avoid layout shift.
 - Meaningful alt text through i18n in both languages; empty `alt` for decorative images.
 - Until photo files are available, use clearly neutral placeholders.

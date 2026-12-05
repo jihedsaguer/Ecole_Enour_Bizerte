@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { PageMeta } from '@/components/shared/page-meta.tsx'
 import { HomeContactCta } from '@/sections/home-contact-cta.tsx'
+import { HomeEnrolment } from '@/sections/home-enrolment.tsx'
 import { HomeHero } from '@/sections/home-hero.tsx'
 import { HomeHighlights } from '@/sections/home-highlights.tsx'
 import { HomeOverview } from '@/sections/home-overview.tsx'
@@ -23,6 +24,7 @@ export default function HomePage() {
       <HomeQuickLinks />
       <HomeOverview />
       <HomeHighlights />
+      <HomeEnrolment />
       <HomeContactCta />
     </>
   )

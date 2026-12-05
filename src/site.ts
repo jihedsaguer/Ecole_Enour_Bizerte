@@ -12,6 +12,18 @@ export const defaultLocale: Locale = 'fr'
 
 export const pages = [
   { id: 'home', segment: '', file: 'pages/home.tsx' },
+  { id: 'school', segment: 'school', file: 'pages/school.tsx' },
+  { id: 'school-life', segment: 'school-life', file: 'pages/school-life.tsx' },
+  {
+    id: 'football-academy',
+    segment: 'football-academy',
+    file: 'pages/football-academy.tsx',
+  },
+  {
+    id: 'pre-registration',
+    segment: 'pre-registration',
+    file: 'pages/pre-registration.tsx',
+  },
   { id: 'contact', segment: 'contact', file: 'pages/contact.tsx' },
 ] as const
 

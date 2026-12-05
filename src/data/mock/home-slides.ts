@@ -14,7 +14,7 @@ import window1280 from '@/assets/mock/home/8926541-1280.jpg'
 import football640 from '@/assets/mock/home/8927012-640.jpg'
 import football1120 from '@/assets/mock/home/8927012-1120.jpg'
 
-type Licence = {
+export type Licence = {
   author: string
   authorUrl: string
   sourceUrl: string

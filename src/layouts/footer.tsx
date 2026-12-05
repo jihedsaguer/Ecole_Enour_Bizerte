@@ -58,7 +58,14 @@ export function Footer() {
           <div>
             <h2 className={headingClass}>{t('footer.navHeading')}</h2>
             <nav aria-label={t('footer.navLabel')} className="mt-1">
-              <NavLinks tone="footer" className="flex flex-col items-start" />
+              {/* Two columns keep the footer within its height budget as pages
+                  are added. Long labels wrap inside their column on two snug
+                  lines that fit the 44 px row, and break anywhere with
+                  enlarged text rather than overflow. */}
+              <NavLinks
+                tone="footer"
+                className="grid grid-cols-2 items-start gap-x-6 [&_a]:leading-snug [&_a]:wrap-anywhere"
+              />
             </nav>
           </div>
           <div>

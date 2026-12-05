@@ -10,7 +10,7 @@ import { defaultLocale, localeFromPath, localizedPath } from '@/site.ts'
 const directLinkClass =
   'inline-flex min-h-11 items-center gap-2 font-semibold wrap-anywhere text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
-/** Contact and admissions call to action. */
+/** Contact call to action (pre-registration has its own section). */
 export function HomeContactCta() {
   const { t } = useTranslation()
   const locale = localeFromPath(useLocation().pathname) ?? defaultLocale

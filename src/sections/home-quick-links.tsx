@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils.ts'
 import { defaultLocale, localeFromPath, localizedPath } from '@/site.ts'
 
 const icons: Record<(typeof quickLinks)[number]['id'], LucideIcon> = {
-  admission: ClipboardListIcon,
+  preRegistration: ClipboardListIcon,
   menu: UtensilsIcon,
   contact: MessageCircleIcon,
 }

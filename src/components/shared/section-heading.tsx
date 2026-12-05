@@ -13,7 +13,8 @@ export function SectionHeading({ children, id, className }: SectionHeadingProps)
     <h2
       id={id}
       className={cn(
-        'border-b-2 border-primary pb-3 text-xl leading-snug font-bold text-foreground',
+        // Long words break rather than overflow with enlarged text on narrow screens.
+        'border-b-2 border-primary pb-3 text-xl leading-snug font-bold wrap-break-word text-foreground',
         className,
       )}
     >

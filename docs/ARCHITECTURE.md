@@ -4,7 +4,7 @@ Describes **what exists today** and the **intended** structure. Keep the two dis
 
 ## Current state
 
-The application contains the routing, prerendering and two-language foundation, and since 2026-12-01 the shared [global layout](#global-layout) (header, mobile menu, footer). Its pages show **test text only**: no real school page exists.
+The application contains the routing, prerendering and two-language foundation, and since 2026-12-01 the shared [global layout](#global-layout) (header, mobile menu, footer). Since 2026-12-03 the Home page (draft texts, temporary stock photos), the root language redirect and a [pre-registration page](#pre-registration-form-mailto) with a `mailto:` form exist; since 2026-12-04 also the School life and Football academy pages (content pages batch 1, draft texts, provisional stock photos), and since 2026-12-05 "Qui sommes-nous" (`/school`, batch 2); Learning and Meal menu are still to come; contact and not-found are still test pages. Nothing is approved for production.
 
 ### Validated technical experiment
 
@@ -82,6 +82,10 @@ There is no `test` script.
 |---|---|
 | `/` | Minimal bilingual page (school names, links to `/fr` and `/ar`); after hydration it redirects to the preferred language (2026-12-03, see [language detection](#locale-routing-and-language-detection)) |
 | `/fr`, `/ar` | Home pages (draft content, 2026-12-03) |
+| `/fr/school`, `/ar/school` | "Qui sommes-nous" pages (draft content, 2026-12-05) |
+| `/fr/school-life`, `/ar/school-life` | School life pages (draft content, 2026-12-04) |
+| `/fr/football-academy`, `/ar/football-academy` | Football academy pages (draft content, 2026-12-04) |
+| `/fr/pre-registration`, `/ar/pre-registration` | Pre-registration pages with a `mailto:` form (draft content, 2026-12-03, see [pre-registration form](#pre-registration-form-mailto)) |
 | `/fr/contact`, `/ar/contact` | Contact test pages |
 | `/404`, `/fr/404`, `/ar/404` | Not-found pages (`noindex`) |
 
@@ -98,15 +102,27 @@ src/
   routes.ts          # route configuration
   site.ts            # locales, pages, paths, prerender list
   styles.css         # Tailwind, shadcn base CSS, theme tokens
-  pages/             # route components
+  pages/             # route components: root-redirect, home, school, school-life,
+                     # football-academy, pre-registration, contact, not-found
+  sections/          # page content blocks: home-*.tsx, pre-registration-form.tsx,
+                     # football-hero.tsx, page-links.tsx (closing contact and
+                     # pre-registration links)
   layouts/           # main-layout.tsx (route layout) and its parts: navbar, brand,
                      # nav-links, mobile-nav, footer
   components/
     ui/              # shadcn/ui generated primitives: direction, button, sheet, separator
-    shared/          # language switcher, page metadata
+    shared/          # language switcher, page metadata, section heading, page header,
+                     # pending notice, provisional photo (takes a photo record and alt text)
   data/
     contact.ts       # contact values (non-translatable)
     site-info.ts     # copyright year (constant)
+    home.ts          # Home quick links and teasers
+    home-slider.ts   # slider timing constants
+    pre-registration.ts # grade levels, field limits, phone digit range, recipient
+    mock/            # temporary content only: home-slides.ts (stock photo records,
+                     # exports the HomeSlide and Licence types), sport-photos.ts
+  assets/mock/home/  # temporary stock photos (Q-33)
+  assets/mock/sport/ # temporary sport stock photos (Q-33)
   lib/               # small framework-free helpers
     utils.ts         # re-exports cn
   i18n/
@@ -119,8 +135,6 @@ Planned, created only when the first real file is needed (Provisional):
 
 ```text
 src/
-  sections/          # page content blocks
-  data/mock/         # temporary content only
   hooks/             # only when reusable React logic justifies it
 ```
 
@@ -344,6 +358,43 @@ By qa-engineer: `npm run lint`, `npm run build`, type-check and headless Edge ch
 ### Root redirect verification (2026-12-03)
 
 By qa-engineer: `npm run lint`, `npm run build`, inspection of `build/client/index.html`, and headless Edge checks on the dev server and on a local static server: a matrix of browser language preferences, history behaviour (`replace`), and the page without JavaScript. No automated tests. **Not tested:** real hosting or an edge redirect, other browsers, real devices, screen readers, real search indexing.
+
+## Pre-registration form (mailto)
+
+Implemented 2026-12-03 (approved plan). Design rules: [DESIGN-GUIDELINES.md](DESIGN-GUIDELINES.md#forms-provisional). Page: `src/pages/pre-registration.tsx`; form: `src/sections/pre-registration-form.tsx`; constants: `src/data/pre-registration.ts`.
+
+- **No backend, no third party** (Q-13): submitting builds a `mailto:` URL to `contact.email` and sets `window.location.href` inside the submit handler only, so the visitor's mail application opens with a prepared email. The site stores nothing (no storage API, no cookies) and makes no network request. A hosted form service is a later option (Q-45).
+- **Email always in French**, whatever the page language, built with the fixed French i18next instance so the school receives one format. Subject and body are encoded with `encodeURIComponent`, lines separated by `\r\n`.
+- **Validation** runs on submit, in the browser only: required parent name, phone, child first name, grade (1–6) and consent; optional email (format checked when present) and message. Length limits: parent name 60, phone 20, email 100, child 40, message 300 characters. The limits keep the worst-case URL at about 2,950 characters (2,943 measured during implementation); some mail clients may truncate above about 2,000.
+- **Phone:** Arabic-Indic (U+0660–0669) and Eastern Arabic-Indic (U+06F0–06F9) digits are normalised to ASCII before validation and in the email; 8 to 15 digits are accepted, with spaces and an optional leading `+`.
+- **Before hydration** a `useSyncExternalStore` flag (server snapshot `false`) keeps the submit button disabled, since a prerendered form cannot submit anything. Errors focus a summary after a `flushSync` render.
+- **Residual risk:** it depends on the visitor having a configured mail application; nothing confirms that the email was sent or received; some clients may truncate long URLs; the recipient is the Yahoo address chosen by the user, not verified by the school (Q-02, Q-42). Fields, legal basis, retention and the privacy notice are Open (Q-40, Q-43); the process and who answers are Open (Q-39, Q-46).
+
+### Pre-registration verification (2026-12-03)
+
+By qa-engineer, after the implementer's own checks and three fixes (URL length, overflow at 320 px with a 200 % text size, Arabic-Indic digits): `npm run lint`, `npm run build` and headless Edge checks on a local static server of `build/client/` in both languages; no production defects reported. No automated tests. **Not tested:** a real mail client opening the URL, screen readers, real devices, other browsers, and Eastern Arabic-Indic digits (U+06F0–06F9) as a separate case.
+
+## Content pages, batch 1 (2026-12-04)
+
+School life and Football academy, registered in `src/site.ts` (navigation order: home, school-life, football-academy, pre-registration, contact). Design: [DESIGN-GUIDELINES.md](DESIGN-GUIDELINES.md#inner-pages-provisional).
+
+- Static content only: texts in the locale files (`schoolLife.*`, `footballAcademy.*`, `pending`, `provisionalPhoto`, `pageLinks`, `mock.sportPhotos`), photo records in `src/data/mock/`. Home teasers turned into links without code changes, because `src/data/home.ts` already targeted these page ids.
+- The individual-sports sentence is marked in the locale files as user-supplied and unverified (Q-47).
+- `ProvisionalPhoto` takes the photo record and translated alt text from the caller; the Home pre-registration section uses it too, with identical prerendered HTML.
+- The footer navigation is a two-column grid at every width (height budget).
+- **Image loading:** only the football hero is eager with high fetch priority. On phones the first load still fetches all four football images, because the browser's native lazy-loading distance covers the bands on that short page; the plan's "hero only" expectation does not hold there.
+
+### Batch 1 and sport photos verification (2026-12-04)
+
+By qa-engineer: headless Edge checks on a local static server of `build/client/` and on the dev server, in both languages; no defects reported. Before that, the implementer ran `npm run lint`, `npm run build`, an inspection of the prerendered HTML and headless Edge checks on a static server (widths 320 to 1920, 200 % text, header and footer heights, mobile menu, anchors, hero attributes, band alternation in RTL, console, a quick LCP and CLS reading). No automated tests. **Not tested:** real devices, sharpness of the 480 and 560 px band renditions at device pixel ratios 2 and 3, screen readers, other browsers, real-network LCP, and the identity of the Pexels photographers (profile pages returned HTTP 403, Q-33).
+
+## Content pages, batch 2 (2026-12-05)
+
+"Qui sommes-nous" (`src/pages/school.tsx`), registered in `src/site.ts` right after home (navigation: home, school, school-life, football-academy, pre-registration, contact). It only composes existing pieces (`PageHeader`, `SectionHeading`, `PendingNotice`, `ProvisionalPhoto` with the slider record 8926541, `PageLinks`); texts under `school.*` in the locale files. The Home "school" teaser became a link without code changes. No navbar or footer code changed.
+
+### Batch 2 verification (2026-12-05)
+
+By qa-engineer: headless Edge checks on a local static server of `build/client/` and on the dev server, in both languages; passed. One finding fixed afterwards: the meta description was too long (176 characters in French, 174 in Arabic), shortened to 155 and 153, checked in the built HTML after `npm run lint` and `npm run build`. Before QA, the implementer ran lint, build, an inspection of the prerendered HTML and headless Edge checks on a static server (header at 1024–1920, footer at 320–1920, 200 % text at 320 on every localized page, mobile menu at 320×568, 568×320 and 844×390, Home teasers, console). No automated tests. **Not tested:** the mobile menu at a 200 % text size, real devices, other browsers, screen readers, and a sitemap (none exists yet).
 
 ## Hosting findings
 

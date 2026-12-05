@@ -88,6 +88,10 @@ A bilingual (French and Arabic) institutional showcase website for **Ecole PrivÃ
 
 The supplied logo image also prints the street address (without the postal code). This does not replace verification.
 
+## Individual sports (Unverified; published by user decision, 2026-12-04)
+
+> Supplied by the user on 2026-12-04: the school also offers individual sports, for example boxing. The School life page states this in one sentence (and nowhere else). The school has not confirmed it, nor which individual sports may be named (Q-47); details are unknown (Q-48).
+
 ## School names (Unverified)
 
 | Use | Text | Source |
