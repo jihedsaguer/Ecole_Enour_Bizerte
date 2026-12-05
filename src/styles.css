@@ -1,0 +1,90 @@
+@import 'tailwindcss' source('./');
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* Dark mode only through a .dark class, so the OS dark preference does not apply. */
+@custom-variant dark (&:is(.dark *));
+
+/* Provisional roles (Q-24), light only (Q-19). Source: docs/DESIGN-GUIDELINES.md */
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #212052;
+  --card: #ffffff;
+  --card-foreground: #212052;
+  --popover: #ffffff;
+  --popover-foreground: #212052;
+  --primary: #c50227;
+  --primary-foreground: #ffffff;
+  /* Darker reds for the home quick-link tiles (provisional, Q-24). */
+  --primary-strong: #980a25;
+  --primary-deep: #78091e;
+  --secondary: #1c1b3b;
+  --secondary-foreground: #ffffff;
+  --muted: #f3f3f3;
+  --muted-foreground: #6b6b6b;
+  /* shadcn accent is the hover surface, not a brand accent. */
+  --accent: #f3f3f3;
+  --accent-foreground: #212052;
+  /* shadcn placeholder, not approved. */
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e6e6e6;
+  --input: #6b6b6b;
+  --ring: #1c1b3b;
+  /* Dark header bar and footer (provisional, Q-24). */
+  --header: #191921;
+  --footer: #181818;
+  --footer-foreground: #ababab;
+  --footer-strong: #ffffff;
+  --footer-bar: #202020;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-deep: var(--primary-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-header: var(--header);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-strong: var(--footer-strong);
+  --color-footer-bar: var(--footer-bar);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Unlayered, so it overrides the sheet's animation utilities. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='sheet-overlay'],
+  [data-slot='sheet-content'] {
+    animation: none;
+    transition: none;
+  }
+}
